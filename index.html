@@ -3,68 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A Spotify-style web music player built with HTML, CSS and vanilla JavaScript.">
-    <meta name="theme-color" content="#121212">
-    <link rel="icon" href="favicon.ico">
+    <meta name="description" content="Tempo — a free web music player streaming Creative Commons licensed music via Openverse.">
+    <meta name="theme-color" content="#101010">
+    <title>Tempo — Free music, straight from creators</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="utility.css">
-    <title>Spotify - Web Player: Music for everyone</title>
 </head>
 <body>
-    <div class="container flex bg-black">
-        <div class="left">
+    <div class="shell">
+        <!-- ============================== sidebar ============================== -->
+        <aside class="left" id="sidebar">
             <div class="close">
                 <img class="invert" src="Images/close.svg" alt="Close menu">
             </div>
-            <div class="home bg-grey rounded m-1 p-1">
+
+            <nav class="nav-card bg-grey rounded">
                 <div class="logo">
-                    <img width="50" class="invert" src="Images/spotify.svg" alt="">Spotify
+                    <img width="30" src="Images/logo.svg" alt="Tempo logo">
+                    <span>Tempo</span>
                 </div>
-                <ul>
-                    <li><img class="invert" src="Images/home.svg" alt="">Home</li>
-                    <li><img class="invert" src="Images/search.svg" alt="">Search</li>
+                <ul class="nav-links">
+                    <li data-view="home" class="active"><img class="invert" src="Images/home.svg" alt="">Home</li>
+                    <li data-view="search"><img class="invert" src="Images/search.svg" alt="">Search</li>
                 </ul>
-            </div>
-            <div class="library bg-grey rounded m-1 p-1">
+            </nav>
+
+            <div class="library bg-grey rounded">
                 <div class="heading">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                        <rect width="100%" height="100%" fill="black"/>
-                        <path fill="white" d="M14.5 2.134a1 1 0 0 1 1 0l6 3.464a1 1 0 0 1 .5.866V21a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V3a1 1 0 0 1 .5-.866M16 4.732V20h4V7.041zM3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1m6 0a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="invert">
+                        <path fill="currentColor" d="M14.5 2.134a1 1 0 0 1 1 0l6 3.464a1 1 0 0 1 .5.866V21a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V3a1 1 0 0 1 .5-.866M16 4.732V20h4V7.041zM3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1m6 0a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1"/>
                     </svg>
                     <h2>Your library</h2>
+                    <button id="create-playlist-btn" class="icon-btn" title="Create playlist" aria-label="Create playlist">
+                        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15.25 8a.75.75 0 0 1-.75.75H8.75v5.75a.75.75 0 0 1-1.5 0V8.75H1.5a.75.75 0 0 1 0-1.5h5.75V1.5a.75.75 0 0 1 1.5 0v5.75h5.75a.75.75 0 0 1 .75.75Z"/></svg>
+                    </button>
                 </div>
-                <div class="songlist">
-                    <ul></ul>
+                <div class="lib-cards">
+                    <div class="lib-card" id="liked-entry">
+                        <div class="liked-cover">♥</div>
+                        <div class="lib-meta"><strong>Liked songs</strong><span id="liked-count">0 songs</span></div>
+                    </div>
+                    <div class="songlist"><ul id="library-list"></ul></div>
+                </div>
+                <div class="footer">
+                    <span>Music streamed from</span>
+                    <a href="https://openverse.org" target="_blank" rel="noreferrer">Openverse</a>
+                    <span>· CC-licensed</span>
                 </div>
             </div>
-            <div class="footer">
-                <div><a href="https://www.spotify.com/in-en/legal/"><span>Legal</span></a></div>
-                <div><a href="https://www.spotify.com/in-en/safetyandprivacy/"><span>Safety &amp; Privacy Center</span></a></div>
-                <div><a href="https://www.spotify.com/in-en/legal/privacy-policy/"><span>Privacy Policy</span></a></div>
-                <div><a href="https://www.spotify.com/in-en/legal/cookies-policy/"><span>Cookies</span></a></div>
-                <div><a href="https://www.spotify.com/in-en/legal/privacy-policy/#s3"><span>About Ads</span></a></div>
-                <div><a href="https://www.spotify.com/in-en/accessibility/"><span>Accessibility</span></a></div>
-            </div>
-        </div>
-        <div class="right bg-grey rounded p-1">
+        </aside>
+
+        <!-- ============================== main ============================== -->
+        <main class="right bg-grey rounded">
             <div class="header">
                 <div class="nav">
                     <div class="hamburgercont">
                         <img class="invert hamburger" src="Images/hamburger.svg" alt="Open menu">
-                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="30" viewBox="0 0 7 16" style="color:#fff;">
-                            <path fill="currentColor" d="M5.5 13a.47.47 0 0 1-.35-.15l-4.5-4.5c-.2-.2-.2-.51 0-.71l4.5-4.49c.2-.2.51-.2.71 0s.2.51 0 .71L1.71 8l4.15 4.15c.2.2.2.51 0 .71c-.1.1-.23.15-.35.15Z"></path>
-                        </svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="30" viewBox="0 0 7 16" style="color:#fff;">
-                            <path fill="currentColor" d="M1.5 13a.47.47 0 0 1-.35-.15c-.2-.2-.2-.51 0-.71L5.3 7.99L1.15 3.85c-.2-.2-.2-.51 0-.71s.51-.2.71 0l4.49 4.51c.2.2.2.51 0 .71l-4.5 4.49c-.1.1-.23.15-.35.15"></path>
-                        </svg>
+                    </div>
+                    <div id="view-back" class="back-btn" hidden title="Back">
+                        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M11.03 3.97a.75.75 0 0 1 0 1.06L6.06 10l4.97 4.97a.75.75 0 1 1-1.06 1.06L3.94 10l6.03-6.03a.75.75 0 0 1 1.06 0Z"/></svg>
                     </div>
                 </div>
                 <div class="searchbox">
-                    <input id="search-input" type="search" placeholder="Search songs or artists" aria-label="Search songs or artists">
+                    <input id="search-input" type="search" placeholder="What do you want to listen to?" aria-label="Search the catalog">
                     <button id="search-btn" type="button">Search</button>
                     <button id="library-btn" type="button" hidden>Your library</button>
                 </div>
                 <div class="buttons">
+                    <div id="user-chip" hidden><span id="user-name"></span><button id="logout-btn" type="button">Log out</button></div>
                     <button class="signupbtn" type="button">Sign up</button>
                     <button class="loginbtn" type="button">Log in</button>
                 </div>
@@ -72,39 +78,111 @@
 
             <div id="status" class="status" role="status" aria-live="polite" hidden></div>
 
-            <div class="SpotifyPlaylists">
-                <h1 id="section-title">Spotify Playlists</h1>
-                <div class="cardcontainer"></div>
+            <section class="content" id="content">
+                <h1 id="section-title">Home</h1>
+                <div id="shelves"></div>
+                <button id="load-more" type="button" hidden>Show more</button>
+            </section>
+        </main>
 
-                <div class="playbar">
-                    <div class="seekbar">
-                        <div class="circle"></div>
-                    </div>
-                    <div class="abovebar">
-                        <div class="songinfo">Select a song to start listening</div>
-                        <div class="songbuttons">
-                            <svg id="previous" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 2048 2048" style="color: rgb(22,22,22);">
-                                <path fill="currentColor" d="M256 1792V256h128v1536zm448-768l1088-768v1536zm960 521V503l-738 521z"></path>
-                            </svg>
-                            <img id="play" src="Images/play.svg" alt="Play or pause" width="30" height="30">
-                            <svg id="next" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="30" height="30" viewBox="0 0 2048 2048" style="color: rgb(22,22,22);">
-                                <path fill="currentColor" d="M1664 256h128v1536h-128zM256 1792V256l1088 768zM384 503v1042l738-521z"></path>
-                            </svg>
-                        </div>
-                        <div class="timevol">
-                            <div class="songtime">00:00 / 00:00</div>
-                            <div class="volume">
-                                <img src="Images/volume.svg" alt="Mute or unmute">
-                                <div class="range">
-                                    <input type="range" name="volume" id="volume" min="0" max="100" value="100" aria-label="Volume">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- ============================== queue drawer ============================== -->
+        <aside class="queue-drawer" id="queue-drawer" hidden>
+            <div class="queue-head">
+                <h3>Queue</h3>
+                <button id="queue-close" class="icon-btn" aria-label="Close queue">
+                    <img class="invert" src="Images/close.svg" width="14" alt="">
+                </button>
+            </div>
+            <ul id="queue-list"></ul>
+        </aside>
+    </div>
+
+    <!-- ============================== player bar ============================== -->
+    <div class="playbar">
+        <div class="playbar-left">
+            <div class="playing-art" id="playing-art"></div>
+            <div class="playing-meta">
+                <div class="songinfo" id="song-info">Select a song to start listening</div>
+                <div class="songsub" id="song-sub"></div>
+                <div class="license" id="song-license" hidden>
+                    <a id="song-license-link" href="#" target="_blank" rel="noreferrer"></a>
+                </div>
+            </div>
+            <button id="like-btn" class="icon-btn like" title="Like (L)" aria-label="Like current song">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15.92 8.6a4.63 4.63 0 0 1-1.42 3.29l-5.2 4.92a1.9 1.9 0 0 1-2.6 0l-5.2-4.92A4.64 4.64 0 0 1 0 8.6C0 6 2.13 4.04 4.7 4.04c1.4 0 2.63.55 3.3 1.63.67-1.08 1.9-1.63 3.3-1.63 2.57 0 4.62 1.95 4.62 4.56Z"/></svg>
+            </button>
+        </div>
+
+        <div class="playbar-center">
+            <div class="songbuttons">
+                <button id="shuffle" class="icon-btn" title="Shuffle (S)" aria-label="Shuffle" aria-pressed="false">
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.15 2.74a.5.5 0 0 0-.74.04l-1.4 1.66a5.74 5.74 0 0 0-4.2 1.53l-.58.55-.02.02-.01.02a3.9 3.9 0 0 1-2.9 1.1H1.5a.5.5 0 1 0 0 1h1.8c1.4 0 2.74-.55 3.68-1.45l.6-.56.04-.04A4.74 4.74 0 0 1 10.87 5.4l-1.9 2.26L4.4 11.4a3.5 3.5 0 0 1-2.1.68H1.5a.5.5 0 1 0 0 1h.8c1.05 0 2.05-.34 2.87-.93l3.11 3a.5.5 0 1 0 .7-.72l-2.77-2.68 4.35-3.72L12.4 9.6v-1.1a.5.5 0 0 0 .5.5h2.6a.5.5 0 0 0 .5-.5v-2.6a.5.5 0 0 0-.5-.5h-2.6a.5.5 0 0 0-.5.5v1.2l-1.55-1.5 1.55-1.85v1.15a.5.5 0 0 0 .5.5h2.6a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5h-2.6a.5.5 0 0 0-.5.5v.24l-1.45-1.4Z"/></svg>
+                </button>
+                <button id="previous" class="icon-btn" title="Previous (Ctrl+←)" aria-label="Previous">
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.3 1a.7.7 0 0 1 .7.7v5.15l9.95-5.7a.7.7 0 0 1 1.1.57v11.5a.7.7 0 0 1-1.05.6L4 8.15v6.15a.7.7 0 0 1-1.4 0V1.7a.7.7 0 0 1 .7-.7Z"/></svg>
+                </button>
+                <button id="play" class="play-toggle" title="Play or pause (Space)" aria-label="Play or pause">
+                    <img src="Images/play.svg" alt="" width="18" height="18">
+                </button>
+                <button id="next" class="icon-btn" title="Next (Ctrl+→)" aria-label="Next">
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.7 1a.7.7 0 0 0-.7.7v5.15L2.05 1.15a.7.7 0 0 0-1.1.57v11.5a.7.7 0 0 0 1.05.6L12 8.15v6.15a.7.7 0 0 0 1.4 0V1.7a.7.7 0 0 0-.7-.7Z"/></svg>
+                </button>
+                <button id="repeat" class="icon-btn" title="Repeat (R)" aria-label="Repeat" aria-pressed="false">
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 4.75A3.75 3.75 0 0 1 3.75 1h8.5A3.75 3.75 0 0 1 16 4.75v5a3.75 3.75 0 0 1-3.75 3.75H9.81l1.45 1.3a.75.75 0 1 1-1 1.1l-3-2.7a.75.75 0 0 1 0-1.1l3-2.7a.75.75 0 1 1 1 1.1L9.81 11.5h2.44a2.25 2.25 0 0 0 2.25-2.25v-5A2.25 2.25 0 0 0 12.25 2h-8.5a2.25 2.25 0 0 0-2.25 2.25v1.5a.75.75 0 0 1-1.5 0Z"/></svg>
+                </button>
+            </div>
+            <div class="seekrow">
+                <div class="songtime" id="song-time">00:00</div>
+                <div class="seekbar" id="seekbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="bar" id="seek-bar-fill"><div class="circle"></div></div>
+                </div>
+                <div class="songtime dim" id="song-duration">00:00</div>
+            </div>
+        </div>
+
+        <div class="playbar-right">
+            <button id="queue-btn" class="icon-btn" title="Queue (Q)" aria-label="Queue">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15 15H2V2h2v11h11v2Zm-3-3H5V5h2v5h5v2Zm1-7H9V3h4v2Z"/></svg>
+            </button>
+            <div class="volume">
+                <img id="volume-icon" src="Images/volume.svg" alt="Mute or unmute">
+                <div class="range">
+                    <input type="range" name="volume" id="volume" min="0" max="100" value="100" aria-label="Volume">
                 </div>
             </div>
         </div>
     </div>
-    <script src="script.js"></script>
+
+    <!-- ============================== modals ============================== -->
+    <dialog id="auth-modal" class="modal">
+        <div class="modal-head">
+            <h3 id="auth-title">Log in to Tempo</h3>
+            <button class="icon-btn modal-close" data-close="close" aria-label="Close">&times;</button>
+        </div>
+        <form id="auth-form" method="dialog">
+            <label>Username<input name="username" type="text" minlength="3" maxlength="32" required autocomplete="username"></label>
+            <label>Password<input name="password" type="password" minlength="6" required autocomplete="current-password"></label>
+            <p id="auth-error" class="form-error" hidden></p>
+            <button id="auth-submit" type="submit" class="primary">Log in</button>
+            <button type="button" id="auth-switch" class="linkish">New here? Create a free account</button>
+        </form>
+    </dialog>
+
+    <dialog id="playlist-modal" class="modal">
+        <div class="modal-head">
+            <h3>Create playlist</h3>
+            <button class="icon-btn modal-close" aria-label="Close">&times;</button>
+        </div>
+        <form id="playlist-form" method="dialog">
+            <label>Name<input name="name" type="text" maxlength="100" required></label>
+            <label>Description<input name="description" type="text" maxlength="300"></label>
+            <button type="submit" class="primary">Create</button>
+        </form>
+    </dialog>
+
+    <div id="ctx-menu" class="ctx-menu" hidden></div>
+    <div id="toast" class="toast" hidden></div>
+
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>

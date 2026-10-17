@@ -1,0 +1,8 @@
+# Runtime build artifacts / deps
+node_modules/
+
+# Runtime data store (not the repo's musical content; that lives in songs/)
+data/
+
+# Temporary dev smoke test
+scripts/smoke-test.mjs

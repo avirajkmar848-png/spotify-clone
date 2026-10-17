@@ -1,19 +1,22 @@
 /**
  * Scans the `songs/` directory and writes `songs.json` at the project root.
  *
- * The web player used to discover albums/songs by fetching a directory listing
- * and scraping the <a> tags out of it. Static hosts (Render, Netlify, Vercel,
- * S3, ...) do not expose directory listings, so that approach silently
- * returned nothing once deployed. Generating a manifest at build time keeps the
- * site a plain static site that works on any host.
+ * The web player never scrapes directory listings — static hosts do not
+ * expose them, and the Node backend reads this manifest instead. Generating
+ * it at build time keeps the library deployable anywhere.
  *
- * Usage:  node scripts/generate-manifest.js
+ * An empty or missing `songs/` directory is fine: the manifest is generated
+ * with an empty album list so the site still builds and works (search and
+ * curated shelves keep functioning).
+ *
+ * Usage:  node scripts/generate-manifest.js   (or npm run manifest)
  */
 
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(__dirname, "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SONGS_DIR = path.join(ROOT, "songs");
 const OUTPUT = path.join(ROOT, "songs.json");
 const COVER_NAMES = ["cover.jpg", "cover.jpeg", "cover.png", "cover.webp"];
@@ -40,7 +43,7 @@ function readInfo(dir) {
 
 function buildManifest() {
   if (!fs.existsSync(SONGS_DIR)) {
-    throw new Error(`No "songs" directory found at ${SONGS_DIR}`);
+    fs.mkdirSync(SONGS_DIR, { recursive: true });
   }
 
   const albums = [];
@@ -65,6 +68,7 @@ function buildManifest() {
     albums.push({
       folder,
       title: String(info.title || folder).trim(),
+      artist: String(info.artist || "").trim(),
       description: String(info.description || "").trim(),
       cover: cover ? `songs/${folder}/${cover}` : null,
       songs: files.map((file) => ({

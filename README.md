@@ -1,81 +1,77 @@
-# Spotify Clone
+# Tempo
 
-A Spotify-style web music player built with vanilla HTML, CSS, and JavaScript — no frameworks, no backend, no build step.
+A Spotify-inspired web music player that streams **Creative Commons licensed
+music** — with a real Node.js backend. No copyrighted music is bundled and no
+Spotify assets, logos or streams are used.
 
-> **Live demo:** [spotify-clone-y9es.onrender.com](https://spotify-clone-y9es.onrender.com/)
+> The old "Spotify clone" shipped copyrighted `.mp3` placeholders and Spotify's
+> logo/favicon. Those were removed in this version; everything below is
+> original code, and all audio comes from the open catalog described below.
 
 ## Features
 
-- **Live search** of the iTunes catalogue — no API key or backend required, playing 30-second Apple Music previews
-- Album grid driven by `songs.json` for your own local tracks
-- Click an album to load its track list, click a track to play it
-- Play / pause, previous / next, and auto-advance to the next track
-- Seekable progress bar with elapsed / total time
-- Volume slider with a mute toggle
-- Responsive layout with a slide-out sidebar on small screens
-- Space bar toggles play / pause
-- Deep-linkable searches: `/?q=coldplay` runs a search on load
+**Catalog & playback**
+- Curated home shelves (instrumental, electronic, jazz, hip-hop, classical…) served by the backend
+- Live search across the whole CC catalog
+- Full-track playback (not 30-second previews) of open-licensed recordings
+- One queue everywhere: home shelves, search, albums, playlists, liked songs
+- Shuffle, repeat off/all/one, next/previous (previous restarts the track first, like Spotify)
+- Draggable seekbar with elapsed/total time, volume slider with mute
+- Auto-advance, plus auto-skip once for dead streams
+- OS media controls via the Media Session API (lock screen, media keys)
+- Keyboard shortcuts: `Space` play/pause, `Ctrl+←/→` prev/next, `L` like, `S` shuffle, `R` repeat, `Q` queue, `M` mute, `/` focus search
 
-## Two music sources
+**Your account & library**
+- Instant guest profile (auto-created) — signup/login optional (scrypt-hashed passwords, cookie sessions)
+- Liked songs with a persistent ♥ on every track row
+- Playlists: create, rename, delete, add/remove tracks
+- Recently played, fed by play history on the server
+- Local library: drop files in `songs/<album>/`, run `npm run manifest`, and they appear next to the streamed catalog (all playback/queue features identical)
 
-**Live search** hits the [iTunes Search API](https://performance-partners.apple.com/search-api), which sends `Access-Control-Allow-Origin: *` and requires no key — so it works straight from a static page. Results are normalised into the same queue shape as the local tracks, so play/pause, next, previous, seeking, and auto-advance all behave identically.
+**License transparency (the legal-safe part)**
+- Every streamed track shows its Creative Commons license next to the player and links to the license deed
+- Attribution (creator + license) is preserved in queues, playlists and likes, so it survives wherever the track is played or saved
+- The app never touches Spotify's API, audio streams, trademarks or artwork, and does not scrape any restricted source
 
-> Note: these are 30-second previews, not full songs. Full-track playback would require Apple Music/Spotify user auth and a server to hold secrets.
-
-**Your library** is whatever is committed under `songs/` and listed in `songs.json`.
-
-## Project structure
+## How it works
 
 ```
-index.html                      Markup for the sidebar, search, album grid, and player bar
-style.css                       Layout and component styles
-utility.css                     Small utility + scrollbar styles
-script.js                       Player logic (manifest, live search, playback, controls)
-songs.json                      Generated album/track manifest — loaded at runtime
-scripts/generate-manifest.js    Scans songs/ and regenerates songs.json
-render.yaml                     Render static-site blueprint
-Images/                         Icons (play, pause, volume, ...)
-songs/<album>/                  Album folders: info.json, cover.jpg, and audio files
+index.html / style.css / js/*.js   Frontend (vanilla ES modules, no build step)
+server.js                          Express entry point
+server/openverse.js                Catalog adapter for the Openverse API (CC audio)
+server/auth.js                     Guest + signup/login (scrypt, cookie sessions)
+server/userData.js                 Likes / playlists / history routes
+server/store.js                    JSON-file persistence (atomic, debounced writes)
+server/library.js                  Local songs.json adapter
+scripts/generate-manifest.js       Scans songs/ → songs.json
 ```
 
-### How the music library is discovered
+Audio metadata and streams come from the [Openverse](https://api.openverse.org)
+audio API, which indexes open-licensed recordings with their license and
+creator attached. The backend caches responses for 10 minutes and serves stale
+cache on transient failures.
 
-`script.js` reads `songs.json` at runtime. It deliberately does **not** fetch directory listings — static hosts (Render, Netlify, Vercel, GitHub Pages, S3) do not expose them, so a directory-scraping player would appear empty once deployed.
-
-## Adding an album or song
-
-1. Create a folder and add your files:
-
-   ```
-   songs/My Album/info.json          { "title": "My Album", "description": "Chill vibes" }
-   songs/My Album/cover.jpg          Album artwork
-   songs/My Album/Some Track.mp3     One or more audio files
-   ```
-
-2. Regenerate the manifest:
-
-   ```bash
-   node scripts/generate-manifest.js
-   ```
-
-3. Commit and push. The manifest is regenerated automatically on every deploy.
-
-Folders that contain no audio files are skipped, so an album always has at least one playable track.
-
-## Run it locally
-
-Any static file server works. For example:
+## Run it
 
 ```bash
-npx serve .
-# or
-python -m http.server 8080
+npm install
+npm start          # node server.js, port 3000 (PORT env to change)
 ```
 
-Then open <http://localhost:3000> (or whichever port the server prints). The page must be served over HTTP — opening `index.html` via `file://` blocks the `songs.json` fetch.
+Open <http://localhost:3000>. Requires outbound network to
+`api.openverse.org` and CDN hosts for streaming.
 
-Search needs outbound network access to `itunes.apple.com`; the library and player work fully offline.
+## Deploy
 
-## Note on the sample tracks
+`render.yaml` deploys as a **Node web service** (not a static site) on Render:
+build `npm ci --omit=dev`, start `node scripts/generate-manifest.js && node
+server.js`, health check `/api/health`, 1 GB disk for `data/db.json`.
 
-The `.mp3` files in the repository are third-party copyrighted songs included as placeholders. Replace them with your own audio (or royalty-free music) before sharing the site publicly.
+## Notes
+
+- Storage is a JSON file under `data/` — fine for a demo/personal instance.
+  For multi-user production use, swap `server/store.js` for a real database.
+- Guest data lives behind the `tempo_session` cookie; clearing cookies resets
+  it. Signing up creates a fresh profile.
+- License terms (e.g. CC BY-NC-ND) still apply to the audio itself: enjoy the
+  streams, review the license deed links when distributing.
