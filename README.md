@@ -4,6 +4,8 @@ A Spotify-inspired web music player that streams **Creative Commons licensed
 music** — with a real Node.js backend. No copyrighted music is bundled and no
 Spotify assets, logos or streams are used.
 
+Website- https://spotify-clone-y9es.onrender.com/
+
 > The old "Spotify clone" shipped copyrighted `.mp3` placeholders and Spotify's
 > logo/favicon. Those were removed in this version; everything below is
 > original code, and all audio comes from the open catalog described below.
