@@ -1,0 +1,4 @@
+node_modules/
+
+# Runtime data (users, sessions, etc.) — later phases
+data/
