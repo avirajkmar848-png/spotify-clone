@@ -7,7 +7,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 
-const emptyDb = () => ({ users: {} });
+const emptyDb = () => ({ users: {}, sessions: {} });
 
 export function loadDb() {
   try {
